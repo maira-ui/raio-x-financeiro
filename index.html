@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raio-X Financeiro Empresarial | Método RADAR</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy: #0B1929;
+            --navy2: #112236;
+            --teal: #1B6CA8;
+            --gold: #F5C518;
+            --branco: #F0F4F8;
+            --cinza: #8A9BB0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background-color: var(--navy);
+            color: var(--branco);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700;
+        }
+
+        /* ===== TOPBAR STICKY ===== */
+        .topbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(11, 25, 41, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(27, 108, 168, 0.2);
+        }
+
+        .topbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .topbar-brand h3 {
+            font-size: 1.2rem;
+            color: var(--branco);
+        }
+
+        .topbar-badge {
+            background: linear-gradient(135deg, var(--teal), var(--gold));
+            color: var(--navy);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .topbar-cta {
+            background: var(--gold);
+            color: var(--navy);
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .topbar-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(245, 197, 24, 0.3);
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            margin-top: 80px;
+            padding: 4rem 2rem;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(27, 108, 168, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4rem;
+            max-width: 1200px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-image {
+            flex: 0 0 300px;
+        }
+
+        .hero-image img {
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            border: 5px solid var(--gold);
+            object-fit: cover;
+            box-shadow: 0 20px 60px rgba(245, 197, 24, 0.2);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero-text {
+            flex: 1;
+            max-width: 500px;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: var(--branco);
+            line-height: 1.2;
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            color: var(--cinza);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .hero-cta {
+            background: var(--gold);
+            color: var(--navy);
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .hero-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px rgba(245, 197, 24, 0.4);
+        }
+
+        /* ===== RIBBON ANIMADO ===== */
+        .ribbon-section {
+            background: var(--navy2);
+            padding: 3rem 0;
+            overflow: hidden;
+            border-top: 1px solid rgba(27, 108, 168, 0.2);
+            border-bottom: 1px solid rgba(27, 108, 168, 0.2);
+        }
+
+        .ribbon-container {
+            display: flex;
+            gap: 2rem;
+            animation: ribbon-scroll 20s linear infinite;
+            width: fit-content;
+        }
+
+        .ribbon-item {
+            flex: 0 0 auto;
+            background: linear-gradient(135deg, rgba(27, 108, 168, 0.2), rgba(245, 197, 24, 0.1));
+            padding: 1.5rem 2rem;
+            border-radius: 8px;
+            border: 1px solid rgba(27, 108, 168, 0.3);
+            white-space: nowrap;
+            font-weight: 600;
+            color: var(--gold);
+        }
+
+        @keyframes ribbon-scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .ribbon-container {
+            animation: ribbon-scroll 20s linear infinite;
+        }
+
+        .ribbon-container:hover {
+            animation-play-state: paused;
+        }
+
+        /* ===== SEÇÃO DOR ===== */
+        .section-dor {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            color: var(--branco);
+        }
+
+        .dor-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .dor-card {
+            background: linear-gradient(135deg, rgba(27, 108, 168, 0.1), rgba(17, 34, 54, 0.5));
+            border: 1px solid rgba(27, 108, 168, 0.3);
+            padding: 2rem;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .dor-card:hover {
+            border-color: var(--gold);
+            background: linear-gradient(135deg, rgba(27, 108, 168, 0.2), rgba(245, 197, 24, 0.05));
+            transform: translateY(-10px);
+        }
+
+        .dor-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--gold);
+        }
+
+        .dor-card p {
+            color: var(--cinza);
+            line-height: 1.8;
+        }
+
+        .dor-quote {
+            background: linear-gradient(135deg, var(--teal), var(--navy2));
+            padding: 2.5rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--gold);
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        .dor-quote p {
+            font-size: 1.2rem;
+            font-style: italic;
+            margin-bottom: 1rem;
+            color: var(--branco);
+        }
+
+        .dor-quote-author {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        /* ===== SEÇÃO PROCESSO ===== */
+        .section-processo {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .processo-steps {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4rem;
+            position: relative;
+            gap: 2rem;
+        }
+
+        .processo-step {
+            flex: 1;
+            background: linear-gradient(135deg, rgba(27, 108, 168, 0.15), rgba(17, 34, 54, 0.5));
+            border: 1px solid rgba(27, 108, 168, 0.3);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .processo-step h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--gold);
+        }
+
+        .processo-step p {
+            color: var(--cinza);
+            font-size: 0.95rem;
+        }
+
+        .processo-connector {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--teal), transparent);
+            z-index: 0;
+        }
+
+        .radar-block {
+            background: linear-gradient(135deg, rgba(245, 197, 24, 0.1), rgba(27, 108, 168, 0.2));
+            border: 2px solid var(--gold);
+            padding: 3rem;
+            border-radius: 12px;
+            margin-top: 2rem;
+        }
+
+        .radar-block h3 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--gold);
+        }
+
+        .radar-items {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1.5rem;
+        }
+
+        .radar-item {
+            background: var(--navy2);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid rgba(27, 108, 168, 0.3);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .radar-item:hover {
+            border-color: var(--gold);
+            background: linear-gradient(135deg, rgba(27, 108, 168, 0.2), rgba(245, 197, 24, 0.05));
+        }
+
+        .radar-item h4 {
+            font-size: 1.3rem;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .radar-item p {
+            font-size: 0.85rem;
+            color: var(--cinza);
+        }
+
+        /* ===== SEÇÃO ENTREGÁVEIS ===== */
+        .section-entregaveis {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .entregaveis-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .entregavel-card {
+            background: linear-gradient(135deg, rgba(27, 108, 168, 0.1), rgba(17, 34, 54, 0.5));
+            border: 1px solid rgba(27, 108, 168, 0.3);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .entregavel-card:hover {
+            border-color: var(--gold);
+            background: linear-gradient(135deg, rgba(27, 108, 168, 0.2), rgba(245, 197, 24, 0.05));
+            transform: translateY(-10px);
+        }
+
+        .entregavel-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .entregavel-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--gold);
+        }
+
+        .entregavel-card p {
+            color: var(--cinza);
+            font-size: 0.95rem;
+        }
+
+
+
+        /* ===== SEÇÃO PREÇO ===== */
+        .section-preco {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .preco-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .preco-column-esquerda {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .preco-item {
+            background: linear-gradient(135deg, rgba(27, 108, 168, 0.1), rgba(17, 34, 54, 0.5));
+            border: 1px solid rgba(27, 108, 168, 0.3);
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .preco-item h4 {
+            color: var(--cinza);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .preco-valor {
+            font-size: 1.8rem;
+            color: var(--cinza);
+            text-decoration: line-through;
+        }
+
+        .preco-card-principal {
+            background: linear-gradient(135deg, var(--gold), rgba(245, 197, 24, 0.8));
+            color: var(--navy);
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(245, 197, 24, 0.3);
+        }
+
+        .preco-card-principal h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .preco-valor-principal {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .preco-descricao {
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .preco-lista {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .preco-lista li {
+            padding: 0.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 0.95rem;
+        }
+
+        .preco-lista li::before {
+            content: '✓';
+            font-weight: 800;
+            font-size: 1.2rem;
+        }
+
+        .preco-cta {
+            background: var(--navy);
+            color: var(--gold);
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .preco-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(11, 25, 41, 0.3);
+        }
+
+        /* ===== PROVA SOCIAL ===== */
+        .section-prova-social {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+
+
+        /* ===== FAQ ACCORDION ===== */
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: linear-gradient(135deg, rgba(27, 108, 168, 0.1), rgba(17, 34, 54, 0.5));
+            border: 1px solid rgba(27, 108, 168, 0.3);
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .faq-header {
+            background: linear-gradient(135deg, rgba(27, 108, 168, 0.15), rgba(17, 34, 54, 0.6));
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .faq-header:hover {
+            background: linear-gradient(135deg, rgba(27, 108, 168, 0.25), rgba(17, 34, 54, 0.7));
+            border-color: var(--gold);
+        }
+
+        .faq-header h4 {
+            color: var(--gold);
+            font-size: 1.05rem;
+        }
+
+        .faq-toggle {
+            color: var(--gold);
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-toggle {
+            transform: rotate(180deg);
+        }
+
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            padding: 0 1.5rem;
+        }
+
+        .faq-item.active .faq-content {
+            max-height: 500px;
+            padding: 1.5rem;
+        }
+
+        .faq-text {
+            color: var(--cinza);
+            line-height: 1.8;
+        }
+
+        /* ===== FORMULÁRIO ===== */
+        .section-form {
+            padding: 5rem 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-container {
+            background: linear-gradient(135deg, rgba(27, 108, 168, 0.1), rgba(17, 34, 54, 0.5));
+            border: 1px solid rgba(27, 108, 168, 0.3);
+            padding: 3rem;
+            border-radius: 12px;
+        }
+
+        .form-container h2 {
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--branco);
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            background: var(--navy2);
+            border: 1px solid rgba(27, 108, 168, 0.3);
+            border-radius: 8px;
+            color: var(--branco);
+            font-family: 'DM Sans', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 10px rgba(245, 197, 24, 0.2);
+        }
+
+        .form-group input::placeholder {
+            color: var(--cinza);
+        }
+
+        .form-submit {
+            width: 100%;
+            background: var(--gold);
+            color: var(--navy);
+            padding: 1rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .form-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px rgba(245, 197, 24, 0.4);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--navy2);
+            padding: 2rem;
+            text-align: center;
+            color: var(--cinza);
+            border-top: 1px solid rgba(27, 108, 168, 0.2);
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        footer a {
+            color: var(--gold);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        footer a:hover {
+            color: var(--teal);
+        }
+
+        /* ===== SCROLL REVEAL ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        /* ===== RESPONSIVO ===== */
+        @media (max-width: 768px) {
+            .topbar {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+
+            .hero {
+                margin-top: 120px;
+                padding: 2rem 1rem;
+            }
+
+            .hero-content {
+                flex-direction: column;
+                gap: 2rem;
+            }
+
+            .hero-image img {
+                width: 250px;
+                height: 250px;
+            }
+
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+
+            .hero-text p {
+                font-size: 1rem;
+            }
+
+            .dor-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .entregaveis-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .radar-items {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .preco-container {
+                grid-template-columns: 1fr;
+            }
+
+
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .processo-steps {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .processo-connector {
+                display: none;
+            }
+
+            .ribbon-item {
+                font-size: 0.85rem;
+                padding: 1rem 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-text h1 {
+                font-size: 1.5rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .topbar-cta {
+                padding: 0.5rem 1rem;
+                font-size: 0.8rem;
+            }
+
+            .radar-items {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOPBAR STICKY -->
+    <header class="topbar">
+        <div class="topbar-brand">
+            <h3>MF Finanças</h3>
+            <span class="topbar-badge">Método RADAR</span>
+        </div>
+        <button class="topbar-cta" onclick="document.getElementById('form-section').scrollIntoView({behavior: 'smooth'})">Solicitar Acesso</button>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-image">
+                <img src="consultora.jpg" alt="Maíra Faraco - MF Finanças" loading="lazy">
+            </div>
+            <div class="hero-text">
+                <h1>Raio-X Financeiro Empresarial</h1>
+                <p>Descubra os segredos da saúde financeira da sua empresa com o Método RADAR. Análise profunda, estratégias comprovadas e resultados reais.</p>
+                <button class="hero-cta" onclick="document.getElementById('form-section').scrollIntoView({behavior: 'smooth'})">Começar Agora</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- RIBBON ANIMADO -->
+    <section class="ribbon-section">
+        <div class="ribbon-container">
+            <div class="ribbon-item">📊 Análise Completa</div>
+            <div class="ribbon-item">💰 Estratégia Financeira</div>
+            <div class="ribbon-item">📈 Crescimento Sustentável</div>
+            <div class="ribbon-item">🎯 Metas Claras</div>
+            <div class="ribbon-item">💡 Soluções Práticas</div>
+            <div class="ribbon-item">🚀 Transformação Digital</div>
+            <div class="ribbon-item">📊 Análise Completa</div>
+            <div class="ribbon-item">💰 Estratégia Financeira</div>
+            <div class="ribbon-item">📈 Crescimento Sustentável</div>
+            <div class="ribbon-item">🎯 Metas Claras</div>
+            <div class="ribbon-item">💡 Soluções Práticas</div>
+            <div class="ribbon-item">🚀 Transformação Digital</div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO DOR -->
+    <section class="section-dor">
+        <h2 class="section-title">Os Desafios que Você Enfrenta</h2>
+        <div class="dor-grid">
+            <div class="dor-card reveal">
+                <h3>💸 Fluxo de Caixa Desorganizado</h3>
+                <p>Sem visibilidade clara sobre entradas e saídas, você fica vulnerável a crises financeiras inesperadas.</p>
+            </div>
+            <div class="dor-card reveal">
+                <h3>📉 Lucratividade Incerta</h3>
+                <p>Não sabe exatamente quais são seus reais lucros e onde o dinheiro está sendo gasto.</p>
+            </div>
+            <div class="dor-card reveal">
+                <h3>🎯 Decisões sem Dados</h3>
+                <p>Toma decisões baseadas em intuição ao invés de dados concretos e análises profundas.</p>
+            </div>
+            <div class="dor-card reveal">
+                <h3>📊 Falta de Planejamento</h3>
+                <p>Sem estratégia financeira clara, você não sabe para onde está levando seu negócio.</p>
+            </div>
+            <div class="dor-card reveal">
+                <h3>💼 Gestão Inadequada</h3>
+                <p>Recursos mal alocados e desperdício de capital que poderia ser investido em crescimento.</p>
+            </div>
+            <div class="dor-card reveal">
+                <h3>⚠️ Riscos Financeiros</h3>
+                <p>Vulnerável a problemas de caixa, inadimplência e falta de reservas de emergência.</p>
+            </div>
+        </div>
+        <div class="dor-quote">
+            <p>"Empresas que não entendem seus números estão condenadas ao fracasso. O Raio-X Financeiro muda isso."</p>
+            <p class="dor-quote-author">— Maíra Faraco, Consultora Financeira</p>
+        </div>
+    </section>
+
+    <!-- SEÇÃO PROCESSO -->
+    <section class="section-processo">
+        <h2 class="section-title">Como Funciona</h2>
+        <div class="processo-steps">
+            <div class="processo-connector"></div>
+            <div class="processo-step reveal">
+                <h3>1. Diagnóstico</h3>
+                <p>Análise profunda de todos os seus números e processos financeiros.</p>
+            </div>
+            <div class="processo-step reveal">
+                <h3>2. Estratégia</h3>
+                <p>Desenvolvimento de plano de ação personalizado para sua empresa.</p>
+            </div>
+            <div class="processo-step reveal">
+                <h3>3. Implementação</h3>
+                <p>Execução das estratégias com suporte e acompanhamento contínuo.</p>
+            </div>
+        </div>
+
+        <div class="radar-block reveal">
+            <h3>Método RADAR</h3>
+            <div class="radar-items">
+                <div class="radar-item">
+                    <h4>R</h4>
+                    <p>Receita</p>
+                </div>
+                <div class="radar-item">
+                    <h4>A</h4>
+                    <p>Análise</p>
+                </div>
+                <div class="radar-item">
+                    <h4>D</h4>
+                    <p>Dados</p>
+                </div>
+                <div class="radar-item">
+                    <h4>A</h4>
+                    <p>Ação</p>
+                </div>
+                <div class="radar-item">
+                    <h4>R</h4>
+                    <p>Resultado</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO ENTREGÁVEIS -->
+    <section class="section-entregaveis">
+        <h2 class="section-title">O Que Você Recebe</h2>
+        <div class="entregaveis-grid">
+            <div class="entregavel-card reveal">
+                <div class="entregavel-icon">📋</div>
+                <h3>Relatório Completo</h3>
+                <p>Análise detalhada da situação financeira com gráficos e insights acionáveis.</p>
+            </div>
+            <div class="entregavel-card reveal">
+                <div class="entregavel-icon">📊</div>
+                <h3>Dashboard Financeiro</h3>
+                <p>Visualização em tempo real de seus principais indicadores e métricas.</p>
+            </div>
+            <div class="entregavel-card reveal">
+                <div class="entregavel-icon">🎯</div>
+                <h3>Plano de Ação</h3>
+                <p>Estratégia personalizada com metas claras e prazos definidos.</p>
+            </div>
+            <div class="entregavel-card reveal">
+                <div class="entregavel-icon">💡</div>
+                <h3>Consultoria Estratégica</h3>
+                <p>Sessões de consultoria para implementação e ajustes conforme necessário.</p>
+            </div>
+            <div class="entregavel-card reveal">
+                <div class="entregavel-icon">📱</div>
+                <h3>Ferramentas Digitais</h3>
+                <p>Acesso a planilhas e ferramentas prontas para usar na sua empresa.</p>
+            </div>
+            <div class="entregavel-card reveal">
+                <div class="entregavel-icon">🔄</div>
+                <h3>Suporte Contínuo</h3>
+                <p>Acompanhamento mensal para garantir que tudo está no caminho certo.</p>
+            </div>
+        </div>
+
+
+    </section>
+
+    <!-- SEÇÃO PREÇO -->
+    <section class="section-preco">
+        <h2 class="section-title">Investimento</h2>
+        <div class="preco-container">
+            <div class="preco-column-esquerda">
+                <div class="preco-item">
+                    <h4>Valor Anterior</h4>
+                    <div class="preco-valor">R$ 1.500</div>
+                </div>
+                <div class="preco-item">
+                    <h4>Promoção Especial</h4>
+                    <div class="preco-valor">R$ 899</div>
+                </div>
+                <div class="preco-item">
+                    <h4>Oferta Limitada</h4>
+                    <div class="preco-valor">R$ 599</div>
+                </div>
+            </div>
+
+            <div class="preco-card-principal">
+                <h3>Raio-X Financeiro Empresarial</h3>
+                <div class="preco-valor-principal">R$ 599</div>
+                <p class="preco-descricao">Pagamento único • Acesso imediato • Sem mensalidades</p>
+                
+                <ul class="preco-lista">
+                    <li>Análise Completa</li>
+                    <li>Dashboard Financeiro</li>
+                    <li>Plano de Ação</li>
+                    <li>Consultoria Estratégica</li>
+                    <li>Ferramentas Digitais</li>
+                    <li>Suporte Contínuo</li>
+                </ul>
+
+                <button class="preco-cta" onclick="document.getElementById('form-section').scrollIntoView({behavior: 'smooth'})">Adquirir Agora</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- PERGUNTAS FREQUENTES -->
+    <section class="section-prova-social">
+        <h2 class="section-title">Perguntas Frequentes</h2>
+        
+        <div class="faq-container">
+            <div class="faq-item">
+                <div class="faq-header">
+                    <h4>Como funciona o acesso ao Raio-X Financeiro?</h4>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-content">
+                    <p class="faq-text">Após a compra, você receberá um link para acessar o painel completo com seu relatório, dashboard e todas as ferramentas. O acesso é imediato e você pode começar a usar tudo no mesmo dia.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-header">
+                    <h4>Quanto tempo leva para receber os resultados?</h4>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-content">
+                    <p class="faq-text">Os relatórios e análises iniciais são entregues em até 48 horas após a compra. O plano de ação personalizado é desenvolvido em uma sessão de consultoria agendada conforme sua disponibilidade.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-header">
+                    <h4>Posso usar o Raio-X em diferentes áreas da minha empresa?</h4>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-content">
+                    <p class="faq-text">Sim! O Raio-X Financeiro é completo e pode ser aplicado em todas as áreas da sua empresa. Você terá acesso a ferramentas e insights que cobrem desde vendas até operações e gestão de custos.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-header">
+                    <h4>Há garantia de satisfação?</h4>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-content">
+                    <p class="faq-text">Sim! Se você não ficar satisfeito com os resultados nos primeiros 30 dias, oferecemos reembolso total. Queremos que você tenha confiança na qualidade do nosso trabalho.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-header">
+                    <h4>Como funciona o suporte contínuo?</h4>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-content">
+                    <p class="faq-text">Você terá acesso a suporte via WhatsApp e email. Realizamos acompanhamentos mensais para garantir que você está implementando as estratégias corretamente e ajustando conforme necessário.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FORMULÁRIO -->
+    <section class="section-form" id="form-section">
+        <div class="form-container">
+            <h2>Solicite Seu Raio-X Financeiro Agora</h2>
+            <form onsubmit="enviarWhatsApp(event)">
+                <div class="form-group">
+                    <label for="nome">Nome Completo *</label>
+                    <input type="text" id="nome" name="nome" placeholder="Seu nome" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="empresa">Empresa *</label>
+                    <input type="text" id="empresa" name="empresa" placeholder="Nome da sua empresa" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="faturamento">Faturamento Anual *</label>
+                    <input type="text" id="faturamento" name="faturamento" placeholder="Ex: R$ 500.000" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="whatsapp">WhatsApp *</label>
+                    <input type="tel" id="whatsapp" name="whatsapp" placeholder="(85) 98765-4321" required>
+                </div>
+
+                <button type="submit" class="form-submit">Enviar via WhatsApp</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p><strong>MF Finanças</strong> — Consultora: Maíra Faraco</p>
+        <p>Raio-X Financeiro Empresarial | Método RADAR</p>
+        <p>WhatsApp: <a href="https://wa.me/5582996989576" target="_blank">(85) 9 9698-9576</a></p>
+        <p style="margin-top: 1rem; font-size: 0.85rem;">&copy; 2026 MF Finanças. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        // ===== SCROLL REVEAL COM INTERSECTION OBSERVER =====
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // ===== FAQ ACCORDION =====
+        document.querySelectorAll('.faq-header').forEach(header => {
+            header.addEventListener('click', function() {
+                const faqItem = this.parentElement;
+                const isActive = faqItem.classList.contains('active');
+
+                // Fecha todos os outros itens
+                document.querySelectorAll('.faq-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+
+                // Abre o item clicado se não estava aberto
+                if (!isActive) {
+                    faqItem.classList.add('active');
+                }
+            });
+        });
+
+        // ===== MÁSCARA DE TELEFONE =====
+        function aplicarMascaraTelefone(input) {
+            let valor = input.value.replace(/\D/g, '');
+            
+            if (valor.length > 11) {
+                valor = valor.slice(0, 11);
+            }
+            
+            if (valor.length >= 6) {
+                valor = `(${valor.slice(0, 2)}) ${valor.slice(2, 7)}-${valor.slice(7)}`;
+            } else if (valor.length >= 2) {
+                valor = `(${valor.slice(0, 2)}) ${valor.slice(2)}`;
+            }
+            
+            input.value = valor;
+        }
+
+        document.getElementById('whatsapp').addEventListener('input', function() {
+            aplicarMascaraTelefone(this);
+        });
+
+        // ===== ENVIAR WHATSAPP =====
+        function enviarWhatsApp(event) {
+            event.preventDefault();
+
+            const nome = document.getElementById('nome').value.trim();
+            const empresa = document.getElementById('empresa').value.trim();
+            const faturamento = document.getElementById('faturamento').value.trim();
+            const whatsapp = document.getElementById('whatsapp').value.trim();
+
+            // Validação
+            if (!nome || !empresa || !faturamento || !whatsapp) {
+                alert('Por favor, preencha todos os campos!');
+                return;
+            }
+
+            // Remover caracteres especiais do WhatsApp para a URL
+            const whatsappLimpo = whatsapp.replace(/\D/g, '');
+
+            // Montar mensagem formatada
+            const mensagem = `Olá! Gostaria de solicitar o Raio-X Financeiro Empresarial.
+
+*Dados do Interessado:*
+Nome: ${nome}
+Empresa: ${empresa}
+Faturamento Anual: ${faturamento}
+WhatsApp: ${whatsapp}
+
+Produto: Raio-X Financeiro Empresarial
+Método: RADAR
+Valor: R$ 599,00 (pagamento único)
+
+Aguardo retorno!`;
+
+            // Abrir WhatsApp
+            const urlWhatsApp = `https://wa.me/5582996989576?text=${encodeURIComponent(mensagem)}`;
+            window.open(urlWhatsApp, '_blank');
+
+            // Limpar formulário
+            document.querySelector('form').reset();
+        }
+
+        // ===== SCROLL SUAVE PARA TOPBAR CTA =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
